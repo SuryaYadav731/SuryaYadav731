@@ -1,0 +1,33 @@
+# Redraws the statistics and contribution graphics from public GitHub data.
+# Commits are made by github-actions[bot], so they never count as your own contributions.
+name: Refresh profile graphics
+
+on:
+  schedule:
+    - cron: "20 3 * * 1" # Mondays, 03:20 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tools
+      - run: python tools/portfolio.py render --yes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit only the refreshed graphics
+        run: |
+          git add assets/stats.svg assets/contributions.svg README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile graphics"
+          git push
