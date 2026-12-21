@@ -89,9 +89,9 @@ A Streamlit app that estimates how likely a customer is to leave, using a logist
 **Recently updated projects**
 
 <!-- activity:start -->
+- [fastapi-support-system](https://github.com/SuryaYadav731/fastapi-support-system) · updated 20 Dec 2026
 - [churn](https://github.com/SuryaYadav731/churn) · updated 05 Apr 2026
 - [cogy](https://github.com/SuryaYadav731/cogy) · updated 25 Mar 2026
-- [fastapi-support-system](https://github.com/SuryaYadav731/fastapi-support-system) · updated 20 Mar 2026
 - [support-ticket-frontend](https://github.com/SuryaYadav731/support-ticket-frontend) · updated 08 Mar 2026
 - [Movie-Recommendation](https://github.com/SuryaYadav731/Movie-Recommendation) · updated 29 Aug 2025
 <!-- activity:end -->
